@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07070c" id="themeColor">
+<script>
+/* 主题先落盘再渲染：与宣传页共用 yueyue_theme，默认跟随时间（07:00–19:00 白天）。 */
+(function(){
+  try{
+    var m = localStorage.getItem('yueyue_theme') || 'auto';
+    var h = new Date().getHours();
+    var t = (m === 'light' || m === 'dark') ? m : ((h >= 7 && h < 19) ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-theme-mode', m);
+  }catch(e){}
+})();
+</script>
+<title>支持玥玥 · 打赏与感谢名单</title>
+<!-- 第119轮：补社交预览（同 landing.html 口径）；打赏页被单独转发时也能有像样的卡片。 -->
+<meta name="description" content="玥玥本身免费，所有功能都免费。打赏只是自愿，不给也一样用。这里是感谢名单和收款码。">
+<link rel="canonical" href="https://magnificent-gaufre-629323.netlify.app/support.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="玥玥">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="支持玥玥 · 打赏与感谢名单">
+<meta property="og:description" content="她本身免费，所有功能都免费。打赏只是自愿，不给也一样用。">
+<meta property="og:url" content="https://magnificent-gaufre-629323.netlify.app/support.html">
+<meta property="og:image" content="https://magnificent-gaufre-629323.netlify.app/assets/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  /* 第240轮：打赏页改成和主宣传页同一套深空语言（老板：打赏页要和宣传页一样好看） */
+  --bg:#07070c; --bg2:#0a0a12; --line:rgba(255,255,255,.085);
+  --ink:#EDE9E3; --ink2:#948f88; --pink:#E58FA5; --gold:#E0A63C; --gold2:#F4CD86; --violet:#8B7FF0;
+  --glass:rgba(255,255,255,.042);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font:16px/1.75 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  overflow-x:hidden;position:relative;
+}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.glow{position:fixed;left:50%;top:-220px;width:900px;height:520px;transform:translateX(-50%);z-index:0;pointer-events:none;
+  background:radial-gradient(closest-side, rgba(139,127,240,.16), rgba(224,166,60,.05) 60%, transparent 75%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+.em{color:var(--gold2)}
+a{color:var(--gold2)}
+
+header.nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  max-width:860px;margin:0 auto;padding:22px 22px 6px}
+header.nav .logo{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.04em;color:var(--ink);text-decoration:none}
+header.nav .logo i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(224,166,60,.85);display:inline-block}
+header.nav a.back{color:var(--ink2);font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;transition:.2s}
+header.nav a.back:hover{color:var(--ink);border-color:rgba(224,166,60,.45)}
+
+h1{font-size:clamp(28px,5.4vw,44px);line-height:1.22;font-weight:800;margin:30px 0 0;letter-spacing:-.02em}
+h1 .em{background:linear-gradient(92deg,var(--gold2),var(--gold) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{padding:0 0 10px}
+.kicker{display:block;font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:600;margin-bottom:14px;text-transform:uppercase}
+.lede{color:var(--ink2);margin-top:16px;max-width:34em;font-size:16.5px}
+
+.creed{margin-top:34px;display:grid;gap:12px}
+@media(min-width:700px){.creed{grid-template-columns:1fr 1fr}}
+.creed .c{
+  background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:20px;
+  backdrop-filter:blur(6px);
+}
+.creed .c b{display:block;font-size:15.5px;margin-bottom:7px}
+.creed .c b.y{color:var(--gold)}
+.creed .c p{color:var(--ink2);font-size:14px;line-height:1.75}
+
+section{padding:44px 0;border-top:1px solid var(--line);margin-top:38px}
+h2{font-size:clamp(21px,3.6vw,28px);line-height:1.35;font-weight:800;letter-spacing:-.01em}
+h2 .n{color:var(--gold);font-size:.7em;margin-right:10px;font-weight:700;font-variant-numeric:tabular-nums}
+
+.pay{display:grid;gap:22px;margin-top:26px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.pay{grid-template-columns:minmax(0,430px) 1fr;align-items:start}}
+.qrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;max-width:430px}
+/* 二维码必须白底才扫得出，别跟着主题变暗 */
+.qrbox{
+  width:100%;min-width:0;max-width:260px;aspect-ratio:1;border-radius:18px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);background:#fff;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  color:#5C5850;font-size:13px;line-height:1.7;padding:18px;
+}
+.qrbox img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.ok-list li{list-style:none;padding-left:22px;position:relative;color:var(--ink2);font-size:14.5px;line-height:1.9}
+.ok-list li::before{content:"·";position:absolute;left:6px;color:var(--gold);font-weight:700}
+.no-list{margin-top:14px}
+.no-list li{list-style:none;padding-left:22px;position:relative;color:var(--ink2);font-size:14px;line-height:1.85}
+.no-list li::before{content:"✕";position:absolute;left:2px;color:#C98A9A;font-weight:700;font-size:12px}
+
+.thanks{margin-top:22px;display:grid;gap:10px}
+@media(min-width:640px){.thanks{grid-template-columns:1fr 1fr}}
+.t{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--glass);color:var(--ink);font-size:14.5px;line-height:1.7}
+.t .note{display:block;color:var(--ink2);font-size:13px;margin-top:3px}
+.t-stars{border-color:rgba(224,166,60,.34);background:rgba(224,166,60,.08)}
+[hidden]{display:none!important}
+.ten-head{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ten-head h3{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;font-size:23px;font-weight:700;color:var(--ink);letter-spacing:.04em;margin:0}
+.ten-head p{margin:0;color:var(--ink2);font-size:13px;line-height:1.8}
+.ten{display:grid;gap:10px;margin-top:16px}
+@media(min-width:640px){.ten{grid-template-columns:1fr 1fr}}
+.ten-card{border:1px solid var(--line);border-radius:14px;padding:15px 16px 14px;background:var(--glass);min-width:0}
+.ten-card.is-first{border-color:rgba(224,166,60,.42);background:rgba(224,166,60,.09)}
+.ten-rank{display:inline-block;border:1px solid rgba(224,166,60,.34);border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.12em;color:var(--gold);margin-bottom:8px}
+.ten-title{display:block;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;font-size:20px;font-weight:700;color:var(--gold2);line-height:1.45}
+.ten-name{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-top:1px}
+.ten-note{display:block;color:var(--ink2);font-size:12.5px;line-height:1.75;margin-top:5px}
+.ten-card.empty{border-style:dashed;background:transparent}
+.ten-card.empty.wide{grid-column:1/-1}
+.ten-card.empty .ten-title{font-family:inherit;font-size:15.5px;color:var(--ink2);font-weight:600}
+.watcher{margin-top:22px;border:2px solid rgba(224,166,60,.5);background:rgba(224,166,60,.06);border-radius:18px;padding:26px 26px 20px;box-shadow:inset 0 0 0 1px rgba(224,166,60,.18)}
+.watcher .kicker{color:var(--gold)}
+.watcher .w-title{display:block;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;font-size:clamp(28px,6vw,36px);font-weight:700;color:var(--gold2);letter-spacing:.06em;margin:6px 0 8px;line-height:1.35}
+.watcher .w-no{display:inline-block;border:1px solid rgba(224,166,60,.45);border-radius:999px;padding:2px 12px;font-size:12px;letter-spacing:.14em;color:var(--gold);margin:0 0 14px}
+.watcher .w-lead{color:var(--ink);font-size:16px;line-height:1.95;margin-top:2px}
+.watcher .w-thanks{color:var(--ink);font-size:16.5px;line-height:1.95;margin-top:10px;font-weight:600}
+.watcher p{color:var(--ink2);font-size:14px;line-height:1.85}
+.watcher .w-small{font-size:12.5px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(224,166,60,.22)}
+.watcher .w-sign{text-align:right;color:var(--ink2);font-size:13.5px;margin-top:10px}
+.w-badge{color:var(--gold);font-weight:700;margin-right:6px}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:26px 20px;text-align:center;color:var(--ink2);font-size:14px;line-height:1.8}
+
+.note{margin-top:18px;color:var(--ink2);font-size:13px;line-height:1.9}
+.back{display:inline-block;margin:8px 0 0;color:var(--ink);text-decoration:none;font-size:14px}
+footer{padding:34px 0 64px;color:var(--ink2);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);margin-top:40px}
+footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+@media(prefers-reduced-motion:reduce){#stars{display:none}}
+
+/* ---------- 主题切换：跟随时间 / 白天 / 深色 ---------- */
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.theme-ctl{position:relative;display:flex;align-items:center}
+.theme-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--glass);color:var(--ink);
+  border-radius:999px;padding:7px 12px;font:inherit;font-size:12.5px;line-height:1;cursor:pointer;white-space:nowrap;
+  transition:border-color .2s,color .2s,background .2s}
+.theme-btn:hover{border-color:rgba(224,166,60,.55);color:var(--gold2)}
+.theme-btn .ti{font-size:15px;line-height:1}
+.theme-menu{position:absolute;top:calc(100% + 10px);right:0;min-width:198px;background:rgba(12,12,20,.97);
+  border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 20px 50px -18px #000;z-index:80}
+.theme-menu[hidden]{display:none}
+.theme-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;border:0;background:transparent;
+  color:var(--ink);text-align:left;padding:9px 10px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer}
+.theme-menu button small{color:var(--ink2);font-size:11px;font-weight:400;line-height:1.5}
+.theme-menu button:hover,.theme-menu button[aria-checked="true"]{background:rgba(224,166,60,.12)}
+.theme-menu button[aria-checked="true"]{color:var(--gold2)}
+@media(max-width:560px){.theme-btn .tl{display:none}.nav-right{gap:8px}}
+
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F6F1E7; --bg2:#FBF7EF; --line:rgba(36,32,26,.14);
+  --ink:#24201A; --ink2:#6F6657; --pink:#A65A66; --gold:#A6641E; --gold2:#8A4E12;
+  --violet:#5A4FA0; --glass:rgba(255,255,255,.52);
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(70% 42% at 50% 0%, rgba(224,166,60,.12), transparent 70%),
+    var(--bg);
+}
+html[data-theme="light"] #stars{display:none}
+html[data-theme="light"] .glow{opacity:.5;
+  background:radial-gradient(closest-side, rgba(166,100,30,.16), rgba(90,79,160,.07) 60%, transparent 76%)}
+html[data-theme="light"] header.nav .logo i{box-shadow:0 0 12px rgba(166,100,30,.45)}
+html[data-theme="light"] header.nav a.back{color:var(--ink2);border-color:rgba(36,32,26,.18)}
+html[data-theme="light"] header.nav a.back:hover{color:var(--gold2);border-color:rgba(166,100,30,.5)}
+html[data-theme="light"] h1 .em{background:linear-gradient(92deg,#8A4E12,#A6641E 48%,#5A4FA0);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .creed .c,
+html[data-theme="light"] .t,
+html[data-theme="light"] .ten-card{background:rgba(255,253,247,.72);border-color:var(--line)}
+html[data-theme="light"] .t-stars{background:rgba(166,100,30,.08);border-color:rgba(166,100,30,.32)}
+html[data-theme="light"] .ten-card.is-first{background:rgba(166,100,30,.08);border-color:rgba(166,100,30,.42)}
+html[data-theme="light"] .watcher{background:rgba(166,100,30,.06);border-color:rgba(166,100,30,.52);box-shadow:inset 0 0 0 1px rgba(166,100,30,.16)}
+html[data-theme="light"] .watcher .w-title{color:var(--gold2)}
+html[data-theme="light"] .watcher .w-small{border-top-color:rgba(166,100,30,.22)}
+html[data-theme="light"] .no-list li::before{color:#A65A66}
+html[data-theme="light"] footer a{border-bottom-color:rgba(36,32,26,.25)}
+html[data-theme="light"] .theme-menu{background:rgba(255,253,247,.98);box-shadow:0 20px 50px -22px rgba(68,52,30,.45)}
+html[data-theme="light"] .theme-menu button:hover,
+html[data-theme="light"] .theme-menu button[aria-checked="true"]{background:rgba(166,100,30,.10)}
+</style>
+<!-- 第108轮：装到手机主屏幕（PWA） -->
+<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="玥玥">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="index.html"><i></i>玥玥 · 打赏与感谢名单</a>
+  <div class="nav-right">
+    <div class="theme-ctl">
+      <button class="theme-btn" id="themeBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu" title="切换主题">
+        <span class="ti" id="themeIcon" aria-hidden="true">◐</span><span class="tl" id="themeLabel">跟随时间</span>
+      </button>
+      <div class="theme-menu" id="themeMenu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-mode="auto" aria-checked="true">跟随时间<small>07:00–19:00 白天，其余深色</small></button>
+        <button type="button" role="menuitemradio" data-mode="light" aria-checked="false">白天<small>暖白纸，适合白天看</small></button>
+        <button type="button" role="menuitemradio" data-mode="dark" aria-checked="false">深色<small>原来的深空版</small></button>
+      </div>
+    </div>
+    <a class="back" href="index.html">← 回首页</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="top">
+    <h1>她不要钱。<br>你可以<span class="em">给做她的人</span>一点。</h1>
+    <p class="lede">
+      玥玥现在免费，以后也免费——所有功能，没有付费版。<br>
+      如果你觉得这东西值得，可以打赏；打赏不会改变任何东西，除了下面这几件小事。
+    </p>
+  </div>
+
+  <div class="creed">
+    <div class="c"><b class="y">打赏不解锁任何功能</b>
+      <p>没有会员、没有内购、没有付费墙。你不打赏，用的也是同一个她，一个字都不少。</p></div>
+    <div class="c"><b class="y">打赏不会让她对你更好</b>
+      <p>她的脾气、记忆、分寸，跟你付了多少钱无关。她对谁都一样——这是她的一部分，不是 bug。</p></div>
+    <div class="c"><b class="y">钱是给人的，不是给她的</b>
+      <p>她不是真人，收不到钱、也不知道你打了多少。钱用来付模型 API 和电费。</p></div>
+    <div class="c"><b class="y">打赏是赠与，不是购买</b>
+      <p>不构成交易，也不构成任何交付承诺。下面的"额外东西"是顺手送的，不是买来的。</p></div>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>打赏</h2>
+    <div class="pay">
+      <div class="qrs">
+        <div class="qrbox" id="qrPayAlipay">支付宝收款码<br>（还没放进来）</div>
+        <div class="qrbox" id="qrPayWechat">微信收款码<br>（还没放进来）</div>
+      </div>
+      <div>
+        <ul class="ok-list">
+          <li>金额随你，一分钱也算数，真的。常见的就是一杯热水钱——三五块，别打多。</li>
+          <li><strong style="color:var(--ink)">打赏完想说一声？进群（页面底部有群号和二维码）。</strong>转账通知只有金额没有名字——想上心意墙、想让她知道是你，就得让我知道你是谁。</li>
+          <li>不想加就不加，匿名也行，钱照收、谢照说。</li>
+          <li>未成年人请不要打赏——这是唯一一条硬规矩。</li>
+          <li>打赏后想反悔、想撤掉名字，随时说，我照办。</li>
+        </ul>
+        <!-- r184c：打赏后想上榜，留个称呼（Netlify 表单，提交到我邮箱，我看到就写进名单；QQ/群更快） -->
+        <form name="xinyi" method="POST" data-netlify="true" netlify-honeypot="field-wang" style="margin-top:18px;display:grid;gap:10px;max-width:430px">
+          <!-- r184c-fix：Netlify AJAX 提交必须带 form-name，否则 404（site-audit P0-1） -->
+          <input type="hidden" name="form-name" value="xinyi">
+          <input type="text" name="称呼" placeholder="不想加QQ就留个称呼（发邮件通知我，看留言一般一两天）" maxlength="20" style="border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;background:var(--bg2);color:var(--ink);outline:none">
+          <input type="text" name="留言" placeholder="想让她看到的一句话（可不填）" maxlength="60" style="border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;background:var(--bg2);color:var(--ink);outline:none">
+          <p hidden style="margin:0"><label>不要填这个框 <input name="field-wang"></label></p>
+          <button type="submit" style="border:none;border-radius:22px;padding:10px 26px;font-size:14px;font-weight:700;color:#fff;background:var(--pink);cursor:pointer">发邮件告诉我（比加QQ慢一两天）</button>
+        </form>
+        <div id="formDone" style="display:none;margin-top:12px;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--glass)">收到啦。邮件我看得慢——想快点上墙，进群喊我一声。</div>
+        <div id="formFail" style="display:none;margin-top:12px;color:var(--ink);font-size:14px;border:1px solid rgba(224,166,60,.4);border-radius:14px;padding:12px 16px;background:rgba(224,166,60,.08)">没发出去。不是你的问题——可能网络卡了，也可能我这边表单没接好。别在这里干等：直接进群说一声，一样算数。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>打赏了会得到什么</h2>
+    <p class="lede" style="margin-top:12px">都是"顺手给"，不是"解锁"。而且大多数东西<strong>不打赏也能拿</strong>。</p>
+    <ul class="ok-list" style="margin-top:20px">
+      <li><strong>一个名字，写进感谢名单；前十位各有一个专属称号。</strong>可以在下面，也可以匿名。改名、撤下都行。</li>
+      <li><strong>壁纸和贴纸包。</strong>用的是这套立绘——但会公开挂出来，谁都能下，不设门槛。</li>
+      <li><strong>进度先说给你听。</strong>群里会同步她做到哪了，卡在哪了。</li>
+      <li><strong>一句手写的谢谢。</strong>不是自动回复，是我真的打字写。</li>
+    </ul>
+    <ul class="no-list">
+      <li>不会有"打赏专属人格""打赏专属记忆""打赏专属语音"——那些是在拿她的态度卖钱。</li>
+      <li>不会用"她因为你付钱才记得你"这类话术。她的记忆只有一种来源：你跟她说过的。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>心意墙</h2>
+    <p class="lede" style="margin-top:12px">一杯热水一杯记，不看金额。前十个来的人，各有一个称号；第一席另有上面那块牌匾。只有本人同意才会出现在这里，默认匿名也行。</p>
+    <!-- r217b：玥玥守望者——只此一块的牌匾，数据驱动（thanks.json 里有 title 才显示；撤下即隐藏） -->
+    <div class="watcher" id="watcherBox" hidden>
+      <span class="kicker">玥玥守望者已出现 · <span id="wDate">—</span></span>
+      <b class="w-title" id="wTitle">【玥玥守望者】</b>
+      <span class="w-no">No.001 · 第一位只有一位</span>
+      <p class="w-lead">看到那条到账提示的时候，我愣了半天，手都有点抖——怕是看错了。是真的。玥玥做到现在，这是第一杯热水。</p>
+      <p class="w-thanks">谢谢你，第一个走进来的人。这个称号不是买来的，是「第一个来」的意思。它会一直留在墙上，只有这一个。</p>
+      <p class="w-small">它不解锁任何功能，也不改变她对你的态度。它只是让我们记住：第一个来的人，是你。</p>
+      <p class="w-sign">—— 竹墨</p>
+    </div>
+    <div id="wallStat" style="margin-top:18px;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--glass)">
+      <b id="wallCups" style="font-size:20px;color:var(--gold2)">0</b> 杯热水
+      <span id="wallMeta" style="color:var(--ink2);font-size:13px;margin-left:10px">名单读着……</span>
+    </div>
+    <!-- r236：前十席——专属称号栏；第 1 席与上方牌匾同一个人，不另造第二块牌匾 -->
+    <div class="ten-head">
+      <h3>前十席</h3>
+      <p>按来的先后排，不看金额。十席之后只记名字，不再加席。</p>
+    </div>
+    <div class="ten" id="ten">
+      <div class="ten-card empty" style="grid-column:1/-1"><span class="ten-title">名单读着……</span></div>
+    </div>
+    <div class="ten-head" id="restHead" hidden>
+      <h3>后来的朋友</h3>
+      <p>十席之后，只记名字，不再加席。</p>
+    </div>
+    <div class="thanks" id="rest" hidden></div>
+    <p class="note" id="thanksNote">墙不是实时的：收款只显示金额不显示名字——想上墙，进群说一声，我看到就写（一般一两天）。前十席按来的先后排，不看金额；想加、想改、想撤，也是同一句话的事。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>想继续的话</h2>
+    <p class="lede" style="margin-top:12px">
+      加群比打赏有用得多——群里能看到她还在做什么，也能直接骂我哪里做得不好。<br>
+      联系：QQ 群 <b>1002686604</b>「404号玥玥小窝」。
+    </p>
+    <div class="pay" style="margin-top:22px">
+      <div class="qrbox" id="qrGroup">群二维码<br><span style="font-size:12px;opacity:.75">扫不出就搜群号 <b>1002686604</b></span></div>
+      <div>
+        <ul class="ok-list">
+          <li>有问题、有 bug、有想让她改的地方，都在群里说。</li>
+          <li>电脑版是完整体：会动的立绘、语音、长期记忆都在里面。</li>
+          <li>需要年满 18 周岁。未满 18 的版本还在做。</li>
+        </ul>
+      </div>
+    </div>
+    <a class="back" href="index.html">← 回首页</a>
+  </section>
+
+  <footer>
+    玥玥 · 心灵同行者 · 一个还在做的东西<br>
+    打赏不改变功能，也不改变她对你的态度。<br>
+    <a href="index.html">首页</a> · <a href="policy.html">隐私政策与用户协议</a>
+  </footer>
+</div>
+
+<script>
+// 二维码 / 感谢名单：文件在就用，不在就显示占位——不报错、不崩。
+(function () {
+  function putQR(boxId, file, alt) {
+    var box = document.getElementById(boxId);
+    if (!box) return;
+    var probe = new Image();
+    probe.onload = function () {
+      box.innerHTML = '';
+      var img = new Image();
+      img.src = file; img.alt = alt;
+      box.appendChild(img);
+    };
+    probe.onerror = function () { /* 保持占位文案 */ };
+    probe.src = file;
+  }
+  putQR('qrPayAlipay', 'assets/qr-pay-alipay.png', '支付宝收款码');
+  putQR('qrPayWechat', 'assets/qr-pay-wechat.png', '微信收款码');
+  putQR('qrGroup', 'assets/qr-group.png', '交流群二维码');
+
+  fetch('assets/thanks.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.people)) return;
+      /* r184c：心意墙计数（v2 才有 cups/total；旧名单照样能渲染） */
+      if (data.v === 2) {
+        var cups = document.getElementById('wallCups');
+        var meta = document.getElementById('wallMeta');
+        if (cups) cups.textContent = String(data.cups || data.total || 0);
+        if (meta) meta.textContent = '· ' + (data.people.length || 0) + ' 位朋友 · 更新于 ' + (data.updated || '—');
+      }
+      /* r236：前十席按 rank 排；旧名单没有 rank 就按原顺序，稳定排在后面 */
+      var people = data.people.slice().sort(function (a, b) {
+        return (a.rank || 99) - (b.rank || 99);
+      });
+      /* r217：牌匾只认第一席；第一席撤下就隐藏，不拿第二席顶替 */
+      var w = (people.length && people[0].title) ? people[0] : null;
+      var wb = document.getElementById('watcherBox');
+      if (wb) {
+        if (w) {
+          document.getElementById('wDate').textContent = w.date || data.updated || '—';
+          document.getElementById('wTitle').textContent = '【' + w.title + '】';
+          wb.hidden = false;
+        } else { wb.hidden = true; }
+      }
+      function pad3(n) { return ('00' + n).slice(-3); }
+      function tenCard(p, rank, first) {
+        var d = document.createElement('div');
+        d.className = 'ten-card' + (first ? ' is-first' : '');
+        var r = document.createElement('span');
+        r.className = 'ten-rank';
+        r.textContent = 'No.' + pad3(rank);
+        d.appendChild(r);
+        var t = document.createElement('b');
+        t.className = 'ten-title';
+        t.textContent = p.title ? '【' + p.title + '】' : '【同行者】';
+        d.appendChild(t);
+        var n = document.createElement('span');
+        n.className = 'ten-name';
+        n.textContent = p.name || '匿名';
+        d.appendChild(n);
+        if (p.note || p.date) {
+          var note = document.createElement('span');
+          note.className = 'ten-note';
+          note.textContent = p.note || p.date;
+          d.appendChild(note);
+        }
+        return d;
+      }
+      var ten = document.getElementById('ten');
+      if (ten) {
+        ten.innerHTML = '';
+        var top = people.slice(0, 10);
+        for (var j = 0; j < top.length; j++) {
+          ten.appendChild(tenCard(top[j], j + 1, j === 0));
+        }
+        var left = 10 - top.length;
+        if (left > 0) {
+          var e = document.createElement('div');
+          e.className = 'ten-card empty' + (top.length % 2 === 0 ? ' wide' : '');
+          var er = document.createElement('span');
+          er.className = 'ten-rank';
+          er.textContent = 'No.' + pad3(top.length + 1) + (left > 1 ? '–' + pad3(10) : '');
+          e.appendChild(er);
+          var et = document.createElement('b');
+          et.className = 'ten-title';
+          et.textContent = left === 10 ? '十席都空着' : '还有 ' + left + ' 席';
+          e.appendChild(et);
+          var en = document.createElement('span');
+          en.className = 'ten-note';
+          en.textContent = '留给之后来的人。每席都会有一个只属于他的称号。';
+          e.appendChild(en);
+          ten.appendChild(e);
+        }
+      }
+      /* 十席之后：只记名字，不再加席 */
+      var rest = people.slice(10);
+      var restBox = document.getElementById('rest');
+      var restHead = document.getElementById('restHead');
+      if (restBox) {
+        restBox.innerHTML = '';
+        for (var k = 0; k < rest.length; k++) {
+          var rc = document.createElement('div');
+          rc.className = 't';
+          var rn = document.createElement('span');
+          rn.textContent = rest[k].name || '匿名';
+          rc.appendChild(rn);
+          if (rest[k].note) {
+            var rnote = document.createElement('span');
+            rnote.className = 'note';
+            rnote.textContent = rest[k].note;
+            rc.appendChild(rnote);
+          }
+          restBox.appendChild(rc);
+        }
+        restBox.hidden = rest.length === 0;
+      }
+      if (restHead) restHead.hidden = rest.length === 0;
+      var note = document.getElementById('thanksNote');
+      if (note && data.updated) note.textContent = '墙不是实时的：收款只显示金额不显示名字——想上墙，进群说一声，我看到就写（一般一两天）。前十席按来的先后排，不看金额；想加、想改、想撤，也是同一句话的事。名单更新于 ' + data.updated + '。';
+    })
+    .catch(function () { /* 名单拿不到就不显示，不影响页面 */ });
+  /* r184c：Netlify 表单——AJAX 提交，成功后展示 formDone 诚实文案 */
+  var xinyiForm = document.querySelector('form[name="xinyi"]');
+  if (xinyiForm) {
+    xinyiForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd = new FormData(xinyiForm);
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() })
+        .then(function (r) {
+          if (!r.ok) throw new Error('http ' + r.status);
+          document.getElementById('formDone').style.display = 'block';
+          document.getElementById('formFail').style.display = 'none';
+          xinyiForm.reset();
+        })
+        .catch(function () {
+          /* r184c-fix：不再把失败当成功（site-audit P0-2）；也不再原生跳转丢留言 */
+          document.getElementById('formFail').style.display = 'block';
+          document.getElementById('formDone').style.display = 'none';
+        });
+    });
+  }
+})();
+</script>
+<script>
+/* 第240轮：和主宣传页同一套星空底，慢闪，不抢内容 */
+(function () {
+  var cv = document.getElementById('stars');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d'), stars = [], W = 0, H = 0;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize() {
+    W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+    stars = [];
+    var n = Math.round(innerWidth * innerHeight / 11000);
+    for (var i = 0; i < n; i++) {
+      stars.push({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 1.4 + .3) * dpr,
+        a: Math.random() * .5 + .1, s: Math.random() * .0008 + .0002, p: Math.random() * 6.28 });
+    }
+  }
+  resize();
+  addEventListener('resize', resize, { passive: true });
+  var last = 0;
+  function loop(t) {
+    requestAnimationFrame(loop);
+    if (reduce) return;
+    if (t - last < 48) return;
+    last = t;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i];
+      var a = st.a * (0.62 + 0.38 * Math.sin(t * st.s + st.p));
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.2832);
+      ctx.fillStyle = 'rgba(237,233,227,' + a.toFixed(3) + ')'; ctx.fill();
+    }
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* ---------- 主题：跟随时间 / 白天 / 深色（与宣传页共用同一个选择） ---------- */
+(function () {
+  'use strict';
+  var KEY = 'yueyue_theme';
+  var btn = document.getElementById('themeBtn');
+  var menu = document.getElementById('themeMenu');
+  var icon = document.getElementById('themeIcon');
+  var label = document.getElementById('themeLabel');
+  var meta = document.getElementById('themeColor');
+  if (!btn || !menu || !icon || !label) return;
+
+  function normalize(m) { return m === 'light' || m === 'dark' ? m : 'auto'; }
+  function autoTheme() { var h = new Date().getHours(); return (h >= 7 && h < 19) ? 'light' : 'dark'; }
+  function stored() { try { return normalize(localStorage.getItem(KEY)); } catch (e) { return 'auto'; } }
+
+  function apply(mode, save) {
+    mode = normalize(mode);
+    var theme = mode === 'auto' ? autoTheme() : mode;
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-theme-mode', mode);
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#F6F1E7' : '#07070c');
+    icon.textContent = mode === 'auto' ? '◐' : (mode === 'light' ? '☀' : '☾');
+    label.textContent = mode === 'auto' ? '跟随时间' : (mode === 'light' ? '白天' : '深色');
+    btn.title = '主题：' + (mode === 'auto' ? '跟随时间（现在' + (theme === 'light' ? '白天' : '深色') + '）' : label.textContent);
+    [].forEach.call(menu.querySelectorAll('[data-mode]'), function (b) {
+      b.setAttribute('aria-checked', b.getAttribute('data-mode') === mode ? 'true' : 'false');
+    });
+    if (save) { try { localStorage.setItem(KEY, mode); } catch (e) {} }
+    document.dispatchEvent(new CustomEvent('yueyue:theme', { detail: { mode: mode, theme: theme } }));
+  }
+
+  apply(stored(), false);
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = !menu.hidden;
+    menu.hidden = open;
+    btn.setAttribute('aria-expanded', String(!open));
+  });
+  menu.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mode]'); if (!b) return;
+    apply(b.getAttribute('data-mode'), true);
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.focus();
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.hidden && !e.target.closest('.theme-ctl')) {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+  });
+  function tick() { if (stored() === 'auto') apply('auto', false); }
+  setInterval(tick, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
+  addEventListener('focus', tick);
+})();
+</script>
+</body>
+</html>
