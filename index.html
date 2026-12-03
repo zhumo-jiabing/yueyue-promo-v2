@@ -461,7 +461,7 @@ html[data-theme="light"] .theme-menu button[aria-checked="true"]{background:rgba
 <main id="top">
   <section class="wrap hero">
     <div>
-      <div class="badge"><i></i> <b>v0.3.0-beta.18</b> · 内测 · Windows x64</div>
+      <div class="badge"><i></i> <b>v0.3.0-beta.19</b> · 内测 · Windows x64</div>
       <h1>不是助手，<br><span class="grad">是坐在你旁边的那个人。</span></h1>
       <p class="tagline">不催你变好，不替你总结，只是在你旁边坐着。</p>
       <div class="hero-cta">
@@ -608,10 +608,10 @@ html[data-theme="light"] .theme-menu button[aria-checked="true"]{background:rgba
     <div class="dl-box reveal">
       <div class="dl-grid">
         <div>
-          <h3 style="margin:0;font-size:22px">玥玥 0.3.0-beta.18 · Windows x64</h3>
+          <h3 style="margin:0;font-size:22px">玥玥 0.3.0-beta.19 · Windows x64</h3>
           <div class="dl-facts">
-            <div>安装包：<b>Yueyue-Setup-0.3.0-beta.18.exe</b>（254,969,598 B）</div>
-            <div>sha256：<b>A1AC02B0F571CC5A…</b></div>
+            <div>安装包：<b>Yueyue-Setup-0.3.0-beta.19.exe</b>（254,971,393 B）</div>
+            <div>sha256：<b>3958ABA6C303E306…</b></div>
             <div>来源：GitHub 公开 Release，无需登录</div>
             <div>语音包（约 5.6 GB）在群文件，主程序装完会打字、不出声</div>
           </div>
@@ -623,9 +623,9 @@ html[data-theme="light"] .theme-menu button[aria-checked="true"]{background:rgba
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
-          <a class="btn btn-main" href="https://github.com/zhumo-jiabing/yueyue-download/releases/latest" rel="noopener">下载 beta.18 安装包 →</a>
+          <a class="btn btn-main" href="https://github.com/zhumo-jiabing/yueyue-download/releases/latest" rel="noopener">下载 beta.19 安装包 →</a>
           <a class="btn btn-ghost" href="#community">进群拿语音包</a>
-          <p class="hint" style="margin:0">当前「最新版」指向 beta.18。beta.16 及更早没有应用内更新，要从 beta.16 升上来需手动装一次；从 beta.17 起会在启动后提示新版本。beta.11 因打包漏文件已撤回，仍标为预发布、不建议使用。</p>
+          <p class="hint" style="margin:0">当前「最新版」指向 beta.19。beta.16 及更早没有应用内更新，要从 beta.16 升上来需手动装一次；从 beta.17 起会在启动后提示新版本。beta.11 因打包漏文件已撤回，仍标为预发布、不建议使用。</p>
         </div>
       </div>
     </div>
@@ -634,7 +634,7 @@ html[data-theme="light"] .theme-menu button[aria-checked="true"]{background:rgba
   <section id="specs" class="wrap">
     <div class="reveal"><span class="kicker">Spec</span><h2>规格与边界</h2></div>
     <table class="spec reveal">
-      <tr><th>当前版本</th><td><b>v0.3.0-beta.18</b>（内测，功能与形象都在改；法律评估中）</td></tr>
+      <tr><th>当前版本</th><td><b>v0.3.0-beta.19</b>（内测，功能与形象都在改；法律评估中）</td></tr>
       <tr><th>系统</th><td>Windows 10 / 11 x64；不支持 macOS、Linux、手机</td></tr>
       <tr><th>模型</th><td>你自备 Key：智谱 / DeepSeek / 任意 OpenAI 兼容端点</td></tr>
       <tr><th>记忆与语音</th><td>存在你本机；整库不上传，不发给我们</td></tr>
@@ -652,7 +652,18 @@ html[data-theme="light"] .theme-menu button[aria-checked="true"]{background:rgba
     </div>
     <div class="log">
       <div class="log-item reveal">
-        <h3>v0.3.0-beta.18 <span class="log-tag">当前下载</span></h3>
+        <h3>v0.3.0-beta.19 <span class="log-tag">当前下载</span></h3>
+        <div class="log-date">2026-12-04</div>
+        <ul class="log-list">
+          <li><b>记忆不再当判决</b>：她记得的只是「版本」，你这次说的优先。你说「不是这样 / 我改主意了 / 那是以前」，她会先接住，再承认旧版本，不反驳、不说「你明明 / 你之前不是说」。</li>
+          <li><b>安全卡先接住，再轻轻留门</b>：卡片出现后停留约 3 秒，再用 15 秒缓慢变透明；你可以随时点「先不用」关掉，也可以复制热线。鼠标停在卡上会暂停淡出。不是警报，不锁屏。</li>
+          <li><b>更新安装包自动清理</b>：更新完成后，`%LOCALAPPDATA%\yueyueapp-updater` 里的安装包会在下次启动时自动删除，不用再手动清。</li>
+          <li>beta.18 的主窗气泡同步、应用内自动更新、指定观察窗口、点选即确认等改动全部保留；安装包仍未签名。</li>
+        </ul>
+      </div>
+
+      <div class="log-item reveal">
+        <h3>v0.3.0-beta.18 <span class="log-tag old">历史</span></h3>
         <div class="log-date">2026-12-03</div>
         <ul class="log-list">
           <li><b>主窗补齐气泡同步</b>：陪看、宠物窗、聊天窗发出的气泡消息，主窗右侧对话也会同步出现；之前主窗会漏。</li>
@@ -744,7 +755,7 @@ html[data-theme="light"] .theme-menu button[aria-checked="true"]{background:rgba
         </ul>
       </div>
     </div>
-    <p class="hint">beta.11 的安装包（249,445,453 B）因漏打 music/、plugins/、世界书与价格表已撤回，标为预发布、仍可下载但不建议用；现在的「当前下载」是 beta.18（254,969,598 B）。安装包只在下载仓发布，源码仓库不提供安装包。</p>
+    <p class="hint">beta.11 的安装包（249,445,453 B）因漏打 music/、plugins/、世界书与价格表已撤回，标为预发布、仍可下载但不建议用；现在的「当前下载」是 beta.19（254,971,393 B）。安装包只在下载仓发布，源码仓库不提供安装包。</p>
   </section>
 
   <section id="boundary" class="wrap">
